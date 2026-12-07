@@ -11,7 +11,7 @@
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.garuda-construction.com/" />
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://www.garuda-construction.com/ta" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.garuda-construction.com/" />
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <!-- 2. Services Overview -->
@@ -56,7 +56,7 @@
   <!-- 7. Interior Design -->
   <url>
     <loc>https://www.garuda-construction.com/interior-design</loc>
-    <lastmod>2026-11-17</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <!-- 8. Renovation & Remodeling -->
@@ -95,7 +95,7 @@
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.garuda-construction.com/faq" />
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://www.garuda-construction.com/ta/faq" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.garuda-construction.com/faq" />
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <!-- 13. Blog -->
@@ -176,7 +176,7 @@
     <xhtml:link rel="alternate" hreflang="en-IN" href="https://www.garuda-construction.com/house-construction-cost-chennai" />
     <xhtml:link rel="alternate" hreflang="ta-IN" href="https://www.garuda-construction.com/ta/house-construction-cost-chennai" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.garuda-construction.com/house-construction-cost-chennai" />
-    <lastmod>2026-11-25</lastmod>
+    <lastmod>2026-12-07</lastmod>
   </url>
 
   <!-- Guide: CMDA vs DTCP Approval Rules Chennai 2026 -->
@@ -353,4 +353,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://www.garuda-construction.com/1000-sq-ft-house-construction-cost-chennai" />
   </url>
 
+  <url><loc>https://www.garuda-construction.com/modular-kitchen-design-thiruvallur</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.garuda-construction.com/wardrobe-design-thiruvallur</loc><lastmod>2026-12-07</lastmod></url>
+  <url><loc>https://www.garuda-construction.com/interior-design-budget-thiruvallur</loc><lastmod>2026-12-07</lastmod></url>
 </urlset>

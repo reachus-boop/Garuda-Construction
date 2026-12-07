@@ -55,3 +55,7 @@ body.seo-locale{margin:0;padding:clamp(6px,1vw,16px);background:#171514;color:va
 .seo-footer p,.seo-footer small{color:#d8d0c8;font-size:13px}.seo-footer a{display:block;color:#fff;text-decoration:none;margin:5px 0;font-size:14px}.seo-footer-brand{font-weight:800;font-size:18px!important}.seo-footer small{grid-column:1/-1;border-top:1px solid #5b5149;padding-top:14px}
 @media(max-width:850px){.seo-header{align-items:flex-start;flex-wrap:wrap}.seo-nav{order:3;width:100%;justify-content:flex-start}.seo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.seo-price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:560px){body.seo-locale{padding:0}.seo-shell{border-radius:0}.seo-header{padding:12px 18px;gap:12px}.seo-brand img{width:130px}.seo-nav{gap:8px 16px}.seo-nav a,.seo-language{font-size:12px}.seo-hero{padding:21px 0 32px}.seo-wrap{width:calc(100% - 34px)}.seo-grid,.seo-price-grid{grid-template-columns:1fr}.seo-section{padding:24px 0}.seo-footer{grid-template-columns:1fr;gap:14px}.seo-footer small{grid-column:auto}.seo-table{font-size:12px}.seo-table th,.seo-table td{padding:10px}}
+/* Keep the Tamil logo and navigation consistent with the main site. */
+.seo-brand img{width:180px;max-width:100%;height:auto}
+.seo-nav{gap:clamp(9px,1.1vw,16px)}
+@media(max-width:767px){.seo-brand img{width:150px}}

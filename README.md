@@ -7,7 +7,7 @@
 
 ## 🏛️ About Garuda Construction
 
-Garuda Construction is a premier design-and-build firm founded in 2019, headquartered in Thiruvallur, Tamil Nadu. The company provides end-to-end residential, commercial, interior, and renovation solutions with fully specified material disclosures and a 100% money guarantee written into every agreement.
+Garuda Construction is a premier design-and-build firm founded in 2019, headquartered in Thiruvallur, Tamil Nadu. The company provides end-to-end residential, commercial, interior, and renovation solutions with detailed material disclosures.
 
 - **Founder & Principal Architect:** Ar. Harish Balaji
 - **Address:** No 5, JN Road, VM Nagar, Thiruvallur, Tamil Nadu

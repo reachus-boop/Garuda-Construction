@@ -33,7 +33,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <link rel="stylesheet" href="premium.css">
+  <link rel="stylesheet" href="/premium.css?v=20261207e">
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
@@ -46,7 +46,7 @@
     "url": "https://www.garuda-construction.com/",
     "telephone": "+91-81488-56006",
     "email": "reachus@garuda-construction.com",
-    "priceRange": "₹2,089 - ₹3,199 / sq.ft",
+    "priceRange": "₹2,089 - ₹2,689 / sq.ft",
     "description": "Premier house construction company in Thiruvallur & Chennai. Architect-designed duplex villas, commercial construction, interior design, and turnkey building solutions.",
     "foundingDate": "2019",
     "founder": {
@@ -78,47 +78,7 @@
         "@type": "OpeningHoursSpecification",
         "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
         "opens": "09:00",
-        "closes": "19:00"
-      }
-    ]
-  }
-  </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Why choose Garuda Construction for house construction in Thiruvallur?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Garuda Construction provides an official 10-Year Structural Guarantee, certified architect floor plans, milestone-based payments, and fixed transparent packages from ₹2,089/sq.ft with zero hidden charges."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How long does house construction take in Thiruvallur?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A standard 1,500 to 2,500 sq.ft duplex house takes 5.5 to 7.5 months from breaking ground to key handover with written contractual timeline guarantees."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What is the cost of house construction in Thiruvallur per sq ft?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "House construction costs in Thiruvallur range from ₹2,089 to ₹2,689 per sq.ft across Basic, Classic, Premium, and Royal turnkey packages with branded materials."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I get a bank home loan for constructing on my plot in Thiruvallur?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes, we provide full bank loan documentation, approved architectural blueprints, and stage-completion certificates for SBI, HDFC, ICICI, Canara Bank, and all major institutions."
-        }
+        "closes": "19:30"
       }
     ]
   }
@@ -134,7 +94,7 @@
     <header class="header" id="top">
       <div class="header__inner">
         <a class="logo" href="/" aria-label="Garuda Construction — Home">
-          <img src="assets/logo.png" width="450" height="114" alt="Garuda Construction">
+          <img src="/assets/logo.png" width="450" height="114" alt="Garuda Construction">
         </a>
 
         <nav class="nav" aria-label="Primary">
@@ -262,7 +222,7 @@
 
         <div class="header__right">
           <a class="header__contact" href="tel:+918148856006">+91 81488 56006</a>
-          <a class="btn btn--primary btn--sm" href="/contact">
+          <a class="btn btn--primary btn--sm specular-btn cta-specular" href="/contact">
             <span class="btn__text-full">Book consultation</span>
             <span class="btn__text-short">Consult</span>
             <svg class="btn__arrow" width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -331,7 +291,8 @@
     <main id="main">
 
       <!-- ============ HERO ============ -->
-      <section class="hero">
+      <section class="hero" data-hero-threads>
+        <canvas class="hero__threads" aria-hidden="true"></canvas>
         <div class="container">
 
           <span class="hero__eyebrow">Architect-Led Independent Villas &amp; Homes</span>
@@ -343,9 +304,9 @@
           <div class="hero__stage">
 
             <div class="hero__copy">
-              <p>Architect-led house construction in Thiruvallur &amp; Chennai. Transparent, fixed-price packages from ₹2,089/sq.ft, live cost tracking, and 100% money guarantee from planning to handover.</p>
+              <p>Architect-led house construction in Thiruvallur &amp; Chennai. Transparent, fixed-price packages from ₹2,089/sq.ft and live cost tracking from planning to handover.</p>
               <div class="hero__copy-actions">
-                <a class="btn btn--primary" href="#contact">
+                <a class="btn btn--primary specular-btn cta-specular" href="#contact">
                   <span class="btn__hero-full">Book consultation</span>
                   <span class="btn__hero-short">Book consult</span>
                   <svg class="btn__arrow" width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -358,15 +319,15 @@
             </div>
 
             <figure class="hero__visual">
-              <img src="assets/img/hero_indian_villa_front.jpg" width="1376" height="768" fetchpriority="high" decoding="async"
-                   alt="House construction in Thiruvallur — modern luxury duplex villa built by Garuda Construction">
+              <img src="assets/img/project_2_3.png" width="636" height="550" fetchpriority="high" decoding="async"
+                   alt="Deepa's Residence, a contemporary residential villa in Thiruvallur from Garuda Construction's portfolio">
             </figure>
 
             <aside class="hero__panel" aria-label="Packages">
               <span class="eyebrow">Clarity before construction</span>
               <p class="hero__panel-title">A complete build, from ₹2,089 per sqft.</p>
               <p class="hero__panel-text">Compare four fully specified packages and know the materials, finishes and costs before work begins.</p>
-              <a class="btn btn--primary" href="/packages">
+              <a class="btn btn--primary specular-btn cta-specular" href="/packages">
                 See the packages
                 <svg class="btn__arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
@@ -387,10 +348,6 @@
               <span class="trust__lead" data-counter="319" data-suffix="+">0+</span>
               <span class="trust__label">Clients served across Thiruvallur and Chennai</span>
             </li>
-            <li class="trust__item">
-              <span class="trust__lead" data-counter="100" data-suffix="%">0%</span>
-              <span class="trust__label">Money guarantee, written into every agreement</span>
-            </li>
           </ul>
 
         </div>
@@ -404,11 +361,11 @@
               <span class="eyebrow" data-reveal>Projects</span>
               <h2 class="h2" data-reveal>Recent work.</h2>
             </div>
-            <p class="section-head__aside" data-reveal>Residential house construction, duplex villas and commercial builds across Thiruvallur and Chennai. Click any build to enlarge.</p>
+            <p class="section-head__aside" data-reveal data-motion="fade">Residential house construction, duplex villas and commercial builds across Thiruvallur and Chennai. Click any build to enlarge.</p>
           </div>
 
           <div class="projects">
-            <figure class="project" data-reveal tabindex="0" role="button" aria-haspopup="dialog" aria-label="Enlarge Park View Homes">
+            <figure class="project" data-reveal data-project-spotlight tabindex="0" role="button" aria-haspopup="dialog" aria-label="Enlarge Park View Homes">
               <div class="project__media">
                 <img src="assets/img/project_2_1.png" width="636" height="550" loading="lazy" decoding="async"
                      alt="Park View Homes — residential independent villa by Garuda Construction in Thiruvallur">
@@ -422,7 +379,7 @@
                 <span class="project__meta">Thiruvallur · 1,200 sqft</span>
               </figcaption>
             </figure>
-            <figure class="project" data-reveal tabindex="0" role="button" aria-haspopup="dialog" aria-label="Enlarge Dinesh's Residence">
+            <figure class="project" data-reveal data-project-spotlight tabindex="0" role="button" aria-haspopup="dialog" aria-label="Enlarge Dinesh's Residence">
               <div class="project__media">
                 <img src="assets/img/project_2_2.png" width="636" height="550" loading="lazy" decoding="async"
                      alt="Dinesh's Residence — luxury duplex villa by Garuda Construction in Chennai West">
@@ -436,7 +393,7 @@
                 <span class="project__meta">Chennai West · 3,500 sqft</span>
               </figcaption>
             </figure>
-            <figure class="project" data-reveal tabindex="0" role="button" aria-haspopup="dialog" aria-label="Enlarge Garuda Commercial Complex">
+            <figure class="project" data-reveal data-project-spotlight tabindex="0" role="button" aria-haspopup="dialog" aria-label="Enlarge Garuda Commercial Complex">
               <div class="project__media">
                 <img src="assets/img/project_3_1.png" width="636" height="550" loading="lazy" decoding="async"
                      alt="Garuda Commercial Headquarters — commercial office build by Garuda Construction in Thiruvallur">
@@ -470,7 +427,7 @@
               <h2 class="h2" data-reveal>Fixed-Price Packages.</h2>
             </div>
             <p class="section-head__aside" data-reveal>
-              Four transparent per-sqft packages for house construction in Thiruvallur with exact brand disclosures and 100% money guarantee. Know your costs upfront with zero hidden charges.
+              Four transparent per-sqft packages for house construction in Thiruvallur with detailed material and brand disclosures. Know your costs upfront with zero hidden charges.
             </p>
           </div>
 
@@ -660,7 +617,7 @@
             </div>
           </div>
 
-          <div class="founder" data-reveal>
+          <div class="founder" data-reveal data-motion="animated">
             <div class="founder__meta">
               <span class="eyebrow">Founder</span>
               <p class="founder__name">Rtn. PHF. Ar. Harish Balaji</p>
@@ -695,6 +652,8 @@
               <p class="service-card__desc">Prepare for a site assessment and compare renovation proposals with the same scope.</p>
               <p><a href="/first-floor-addition-thiruvallur"><strong>Planning an additional floor &rarr;</strong></a></p>
               <p><a href="/renovation-quotation-checklist-thiruvallur">Renovation quotation checklist &rarr;</a></p>
+              <p><a href="/interior-design-budget-thiruvallur">Plan an interior budget &rarr;</a></p>
+              <p><a href="/modular-kitchen-design-thiruvallur">Kitchen design &rarr;</a> · <a href="/wardrobe-design-thiruvallur">Wardrobe design &rarr;</a></p>
             </article>
           </div>
         </div>
@@ -748,7 +707,7 @@
               <span class="step__num">06</span>
               <div>
                 <h3 class="step__title">Settle in</h3>
-                <p>Handover after snags are closed — documents, warranties and our 100% money guarantee in hand.</p>
+                <p>Handover after snags are closed, with the relevant documents and warranties.</p>
               </div>
             </li>
           </ol>
@@ -1052,6 +1011,6 @@
     </button>
   </div>
 
-  <script src="script.js" defer></script>
+  <script src="/script.js?v=20261207e" defer></script>
 </body>
 </html>
