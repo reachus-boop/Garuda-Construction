@@ -32,8 +32,9 @@ body { padding: 0; background: var(--ivory); }
 .btn, .header__right .btn--sm { border-radius: 7px; }
 .btn { min-height: 48px; font-weight: 700; }
 .btn:active { transform: translateY(1px); }
-.btn--primary:hover, .packages__foot .btn--primary:hover { background: var(--accent) !important; }
+.btn--primary:hover, .packages__foot .btn--primary:hover { background: var(--accent) !important; color: #ffffff !important; }
 .btn--ghost:hover { border-color: var(--accent); color: var(--accent); background: rgba(144,43,62,.035); }
+.cta__title { color: var(--btn-text); }
 
 .header { background: var(--offwhite); border-bottom: 1px solid var(--line); }
 .header.is-scrolled { background: rgba(251,251,249,.96); border-bottom-color: var(--line); }
@@ -430,3 +431,91 @@ main .area-card { height: 100%; }
   .logo { max-width: min(135px, calc(100vw - 160px)); }
   .logo img { height: auto !important; width: 100% !important; max-height: 36px !important; }
 }
+
+/* Sticky compare bar clearance & FAB footer clearance */
+.bnb-sticky-selector-wrap { top: 78px; }
+@media (min-width: 768px) {
+  .footer__base { padding-right: 76px; }
+}
+
+/* GEO (Generative Engine Optimization) & AEO (Answer Engine Optimization) Blocks */
+.aeo-answer {
+  background: var(--offwhite);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: clamp(18px, 2.5vw, 26px);
+  margin-block: 24px 28px;
+}
+.aeo-answer__label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.aeo-answer__title {
+  font-family: var(--font-head);
+  font-size: clamp(1.1rem, 1.8vw, 1.35rem);
+  font-weight: 800;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+.aeo-answer p {
+  font-size: 15px;
+  line-height: 1.65;
+  color: var(--ink);
+  margin: 0;
+}
+.aeo-answer__meta {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 12.5px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+}
+.geo-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.geo-facts__item {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 16px 18px;
+}
+.geo-facts__kicker {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+.geo-facts__val {
+  display: block;
+  font-family: var(--font-head);
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--ink);
+  line-height: 1.35;
+}
+.geo-facts__note {
+  display: block;
+  font-size: 12.5px;
+  color: var(--muted);
+  margin-top: 4px;
+  line-height: 1.45;
+}
+.seo-faq { border-top: 1px solid var(--line); }
+.seo-faq details { border-bottom: 1px solid var(--line); padding: 14px 2px; }
+.seo-faq summary { font-weight: 700; cursor: pointer; color: var(--ink); }
+.seo-faq details p { padding: 8px 0 0; margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
