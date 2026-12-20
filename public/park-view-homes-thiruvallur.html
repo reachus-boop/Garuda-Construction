@@ -31,30 +31,26 @@
   <script>document.documentElement.classList.add('js');</script>
 
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://www.garuda-construction.com/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Projects",
-      "item": "https://www.garuda-construction.com/projects"
-    },
-    {
-      "@type": "ListItem",
-      "position": 3,
-      "name": "Park View Homes",
-      "item": "https://www.garuda-construction.com/park-view-homes-thiruvallur"
-    }
-  ]
-}
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "name": "Park View Homes: 3 BHK Villa in Thiruvallur",
+        "url": "https://www.garuda-construction.com/park-view-homes-thiruvallur",
+        "locationCreated": { "@type": "Place", "name": "Thiruvallur, Tamil Nadu" },
+        "creator": { "@type": "Organization", "name": "Garuda Construction" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.garuda-construction.com/" },
+          { "@type": "ListItem", "position": 2, "name": "Projects", "item": "https://www.garuda-construction.com/projects" },
+          { "@type": "ListItem", "position": 3, "name": "Park View Homes", "item": "https://www.garuda-construction.com/park-view-homes-thiruvallur" }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -296,9 +292,42 @@
             <h2 class="h2" id="park-view-design">Designing the street frontage</h2>
             <p class="section-head__aside">The front elevation uses simple rectangular forms and a recessed portico. The portico creates a sheltered transition from outside to inside. The front setback leaves room for planting between the home and the street.</p>
           </div>
-          <div class="service-hero__actions">
-            <a class="btn btn--primary" href="/packages">View construction packages</a>
-            <a class="btn btn--ghost" href="/projects">Browse more projects</a>
+
+          <div style="margin-top:28px; display:grid; gap:24px; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));">
+            <div style="background:#fff; border:1px solid var(--line); padding:20px;">
+              <h3 style="margin-top:0;">Project Snapshot</h3>
+              <ul style="padding-left:18px; line-height:1.7;">
+                <li><strong>Location:</strong> Thiruvallur, Tamil Nadu</li>
+                <li><strong>Typology:</strong> Independent 3 BHK Villa</li>
+                <li><strong>Built-up Area:</strong> ~1,200 sq ft</li>
+                <li><strong>Key Features:</strong> Covered entrance portico, simple rectangular elevation, landscaped front setback</li>
+                <li><strong>Design Lead:</strong> Ar. Harish Balaji (COA: CA/2021/138477)</li>
+              </ul>
+            </div>
+            <div style="background:#fff; border:1px solid var(--line); padding:20px;">
+              <h3 style="margin-top:0;">Illustrative 2026 Budget (1,200 sq ft)</h3>
+              <p style="font-size:14px; color:var(--muted); margin-bottom:10px;">Reference calculation using Garuda’s published 2026 turnkey packages (not this specific client’s historical contract):</p>
+              <table style="width:100%; border-collapse:collapse; font-size:14px;">
+                <tbody>
+                  <tr><td style="padding:6px 0; border-bottom:1px solid var(--line);">Basic (₹2,089/sq ft)</td><td style="padding:6px 0; border-bottom:1px solid var(--line); text-align:right;"><strong>₹25,06,800</strong></td></tr>
+                  <tr><td style="padding:6px 0; border-bottom:1px solid var(--line);">Classic (₹2,289/sq ft)</td><td style="padding:6px 0; border-bottom:1px solid var(--line); text-align:right;"><strong>₹27,46,800</strong></td></tr>
+                  <tr><td style="padding:6px 0; border-bottom:1px solid var(--line);">Premium (₹2,489/sq ft)</td><td style="padding:6px 0; border-bottom:1px solid var(--line); text-align:right;"><strong>₹29,86,800</strong></td></tr>
+                  <tr><td style="padding:6px 0;">Royal (₹2,689/sq ft)</td><td style="padding:6px 0; text-align:right;"><strong>₹32,26,800</strong></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div style="margin-top:24px; max-width:52rem;">
+            <h2>Planning a similar 1,200 sq ft 3 BHK villa in Thiruvallur</h2>
+            <p>If you own a plot in Thiruvallur or surrounding suburbs and want a similar layout, bring your plot dimensions, road-facing direction, and parking requirement to our consultation. Garuda follows a 7-stage milestone build schedule with soil testing, COA-reviewed working drawings, and a 10-year structural guarantee.</p>
+            <p>Explore our <a href="/1200-sq-ft-house-construction-cost-chennai" style="text-decoration:underline;">1,200 sq ft cost breakdown</a>, <a href="/30x40-house-planning-thiruvallur" style="text-decoration:underline;">30×40 plot planning guide</a>, <a href="/architects-in-thiruvallur" style="text-decoration:underline;">Thiruvallur architecture studio</a>, and <a href="/home-loan-for-house-construction-chennai" style="text-decoration:underline;">home construction loan guide</a>.</p>
+          </div>
+
+          <div class="service-hero__actions" style="margin-top:20px;">
+            <a class="btn btn--primary" href="https://wa.me/918148856006?text=Hi%20Garuda%20Construction,%20I%20saw%20Park%20View%20Homes%20and%20want%20to%20plan%20a%20similar%201200%20sq%20ft%20villa" target="_blank" rel="noopener">WhatsApp About a Similar Villa</a>
+            <a class="btn btn--ghost" href="/packages">View construction packages</a>
+            <a class="btn btn--ghost" href="/calculator">Estimate my plot cost</a>
           </div>
         </div>
       </section>
