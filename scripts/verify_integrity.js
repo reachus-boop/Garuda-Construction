@@ -6,7 +6,6 @@ const publicDir = path.join(__dirname, '..', 'public');
 const expectedPages = [
   'index.html',
   'packages.html',
-  'pricing.html',
   'services.html',
   'projects.html',
   'calculator.html',
@@ -25,7 +24,11 @@ const expectedPages = [
   'house-construction-in-poonamallee.html',
   'building-contractors-in-vanagaram.html',
   'house-construction-in-kelambakkam.html',
-  'house-construction-in-omr-chennai.html'
+  'house-construction-in-omr-chennai.html',
+  'architects-in-thiruvallur.html',
+  '1200-sq-ft-house-construction-cost-chennai.html',
+  '1500-sq-ft-house-construction-cost-chennai.html',
+  'home-loan-for-house-construction-chennai.html'
 ];
 
 let allPassed = true;
