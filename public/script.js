@@ -258,15 +258,27 @@
   if (year) year.textContent = String(new Date().getFullYear());
 
   /* ---------- 6. Sharp Contact Form Handler ---------- */
+  function escapeHtml(str) {
+    return String(str || '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
   window.handleFormSubmit = function (e, serviceName) {
     if (e && e.preventDefault) e.preventDefault();
     var form = e.target;
     var nameInput = form.querySelector('input[name="name"]');
     var phoneInput = form.querySelector('input[name="phone"]');
     var emailInput = form.querySelector('input[name="email"]');
-    var locInput = form.querySelector('input[name="location"]') || form.querySelector('input[name="message"]');
+    var locInput = form.querySelector('input[name="location"]');
     var sqftInput = form.querySelector('input[name="sqft"]');
+    var budgetInput = form.querySelector('select[name="budget"], input[name="budget"]');
+    var messageInput = form.querySelector('textarea[name="message"], input[name="message"]');
     var serviceSelect = form.querySelector('select[name="service"]');
+    var serviceHidden = form.querySelector('input[name="service"]');
     var sourceInput = form.querySelector('input[name="source"]');
 
     var name = nameInput && nameInput.value ? nameInput.value.trim() : 'Customer';
@@ -274,21 +286,17 @@
     var email = emailInput && emailInput.value ? emailInput.value.trim() : '';
     var loc = locInput && locInput.value ? locInput.value.trim() : '';
     var sqft = sqftInput && sqftInput.value ? sqftInput.value.trim() : '';
-    var service = serviceSelect && serviceSelect.value ? serviceSelect.value : (serviceName || 'Construction Consultation');
-    var source = sourceInput && sourceInput.value ? sourceInput.value : (window.location.pathname.split('/').pop() || 'website');
-
-    // Save lead to MongoDB database
-    saveLead({
-      name: name,
-      phone: phone,
-      email: email,
-      service: service,
-      location: loc,
-      sqft: sqft,
-      source: source
-    }, 'estimate_form').catch(function (err) {
-      console.warn('Lead capture offline:', err);
-    });
+    var budget = budgetInput && budgetInput.value ? budgetInput.value.trim() : '';
+    var message = messageInput && messageInput.value ? messageInput.value.trim() : '';
+    var service = (serviceSelect && serviceSelect.value) ||
+                  (serviceHidden && serviceHidden.value) ||
+                  serviceName ||
+                  'Construction Consultation';
+    if (!loc && /^Location:\s*/i.test(serviceName || '')) {
+      loc = serviceName.replace(/^Location:\s*/i, '').trim();
+    }
+    var pagePath = window.location.pathname.replace(/^\/+|\/+$/g, '') || 'home';
+    var source = (sourceInput && sourceInput.value ? sourceInput.value.trim() : '') || pagePath;
 
     var waMsg = encodeURIComponent(
       'Hi Garuda Construction, I would like to request an estimate.\n' +
@@ -297,20 +305,58 @@
       (email ? ('• Email: ' + email + '\n') : '') +
       '• Service: ' + service +
       (loc ? ('\n• Location: ' + loc) : '') +
-      (sqft ? ('\n• Approx Sqft: ' + sqft) : '')
+      (sqft ? ('\n• Approx Sqft: ' + sqft) : '') +
+      (budget ? ('\n• Budget: ' + budget) : '') +
+      (message ? ('\n• Message: ' + message) : '')
     );
     var waUrl = 'https://wa.me/918148856006?text=' + waMsg;
 
-    form.innerHTML =
-      '<div class="sharp-form__success">' +
-        '<div class="sharp-form__success-icon">✓</div>' +
-        '<h4 class="sharp-card__title" style="margin-top: 8px;">Ready to send, ' + name.replace(/[<>&"]/g, '') + '</h4>' +
-        '<p class="sharp-card__sub" style="margin-bottom: 12px;">Your enquiry has been received. Open WhatsApp below to connect instantly with our engineering desk for your <strong>' + service.replace(/[<>&"]/g, '') + '</strong> requirement.</p>' +
-        '<a class="sharp-form__submit" href="' + waUrl + '" target="_blank" rel="noopener" style="text-decoration: none;">' +
-          '<span>Send via WhatsApp</span>' +
-          '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
-        '</a>' +
-      '</div>';
+    var submitBtn = form.querySelector('button[type="submit"], .sharp-form__submit');
+    var originalBtnHtml = submitBtn ? submitBtn.innerHTML : '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting...';
+    }
+
+    function renderFormResult(saved) {
+      var safeName = escapeHtml(name);
+      var safeService = escapeHtml(service);
+      var heading = saved ? ('Enquiry received, ' + safeName) : ('Connect on WhatsApp, ' + safeName);
+      var bodyText = saved
+        ? ('Your enquiry has been saved for our engineering desk. Open WhatsApp below to connect instantly for your <strong>' + safeService + '</strong> requirement.')
+        : ('We could not save your enquiry online right now. Please tap WhatsApp below or call <a href="tel:+918148856006">+91 81488 56006</a> so our team receives your <strong>' + safeService + '</strong> request immediately.');
+      form.innerHTML =
+        '<div class="sharp-form__success">' +
+          '<div class="sharp-form__success-icon">' + (saved ? '✓' : '!') + '</div>' +
+          '<h4 class="sharp-card__title" style="margin-top: 8px;">' + heading + '</h4>' +
+          '<p class="sharp-card__sub" style="margin-bottom: 12px;">' + bodyText + '</p>' +
+          '<a class="sharp-form__submit" href="' + waUrl + '" target="_blank" rel="noopener" style="text-decoration: none;">' +
+            '<span>Send via WhatsApp</span>' +
+            '<svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h9M7.5 3.5 11 7l-3.5 3.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
+          '</a>' +
+        '</div>';
+    }
+
+    saveLead({
+      name: name,
+      phone: phone,
+      email: email,
+      service: service,
+      location: loc,
+      sqft: sqft,
+      budget: budget,
+      message: message,
+      source: source
+    }, 'estimate_form').then(function () {
+      renderFormResult(true);
+    }).catch(function (err) {
+      console.warn('Lead capture offline:', err);
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = originalBtnHtml;
+      }
+      renderFormResult(false);
+    });
   };
 
   /* ---------- 7. Interactive Project Lightbox / Enlarge ---------- */
@@ -930,25 +976,36 @@
           '• *Estimated Time*: ' + res.timeline + '%0A%0A' +
           'Can we arrange a plot visit and discuss the architectural drawings?';
         waQuoteBtn.href = 'https://wa.me/918148856006?text=' + waMsg;
+        waQuoteBtn._latestCalcSnapshot = {
+          propertyLabel: calcState.propertyLabel,
+          areaSqft: calcState.areaSqft,
+          floorsLabel: calcState.floorsLabel,
+          pkgLabel: calcState.pkgLabel,
+          location: calcState.location,
+          grandTotal: res.grandTotal,
+          timeline: res.timeline
+        };
 
         if (!waQuoteBtn._leadCaptureBound) {
           waQuoteBtn._leadCaptureBound = true;
           waQuoteBtn.addEventListener('click', function () {
+            var snap = waQuoteBtn._latestCalcSnapshot;
+            if (!snap) return;
             saveLead({
               name: 'Calculator Quote Visitor',
-              service: 'Cost Calculator (' + calcState.pkgLabel + ')',
-              location: calcState.location,
-              sqft: calcState.areaSqft,
-              budget: formatINR(res.grandTotal),
-              source: 'calculator.html',
+              service: 'Cost Calculator (' + snap.pkgLabel + ')',
+              location: snap.location,
+              sqft: snap.areaSqft,
+              budget: formatINR(snap.grandTotal),
+              source: 'calculator',
               details: {
-                propertyType: calcState.propertyLabel,
-                areaSqft: calcState.areaSqft,
-                floorsLabel: calcState.floorsLabel,
-                pkgLabel: calcState.pkgLabel,
-                location: calcState.location,
-                grandTotal: res.grandTotal,
-                timeline: res.timeline
+                propertyType: snap.propertyLabel,
+                areaSqft: snap.areaSqft,
+                floorsLabel: snap.floorsLabel,
+                pkgLabel: snap.pkgLabel,
+                location: snap.location,
+                grandTotal: snap.grandTotal,
+                timeline: snap.timeline
               }
             }).catch(function (err) {
               console.warn('Lead capture offline:', err);
@@ -1474,32 +1531,48 @@
       var loc = (document.getElementById('pkg-m-loc') && document.getElementById('pkg-m-loc').value.trim()) || '';
       var sqft = (document.getElementById('pkg-m-sqft') && document.getElementById('pkg-m-sqft').value.trim()) || '';
 
-      saveLead({
-        name: name,
-        phone: phone,
-        location: loc,
-        sqft: sqft,
-        service: 'Chosen Package: ' + pkgData.name + ' (' + pkgData.rate + ')',
-        source: window.location.pathname.split('/').pop() || 'packages.html'
-      }, 'package_form').catch(function (err) {
-        console.warn('Lead capture offline:', err);
-      });
-
       var waMsg = 'Hi Garuda Construction, I have requested a callback for *' + pkgData.name + '* (' + pkgData.rate + ').%0A%0A' +
         '• Name: ' + encodeURIComponent(name) + '%0A' +
         '• Phone: ' + encodeURIComponent(phone) + '%0A' +
         (loc ? ('• Location: ' + encodeURIComponent(loc) + '%0A') : '') +
         (sqft ? ('• Approx Area: ' + encodeURIComponent(sqft) + ' sq.ft%0A') : '');
 
-      modalForm.innerHTML = 
-        '<div class="pkg-modal-success">' +
-          '<div class="pkg-modal-success-icon">✓</div>' +
-          '<h4 style="font-family:var(--font-head); font-size:18px; margin-bottom:6px;">Enquiry Received, ' + name.replace(/[<>&"]/g, '') + '!</h4>' +
-          '<p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">Our engineering team will call you within 2 hours. You can also chat directly on WhatsApp right now:</p>' +
-          '<a class="pkg-modal-btn pkg-modal-btn--wa" href="https://wa.me/918148856006?text=' + waMsg + '" target="_blank" rel="noopener">' +
-            '<span>Open Chat in WhatsApp &rarr;</span>' +
-          '</a>' +
-        '</div>';
+      var submitBtn = modalForm.querySelector('button[type="submit"]');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Submitting...';
+      }
+
+      function renderPkgResult(saved) {
+        var safeName = escapeHtml(name);
+        modalForm.innerHTML =
+          '<div class="pkg-modal-success">' +
+            '<div class="pkg-modal-success-icon">' + (saved ? '✓' : '!') + '</div>' +
+            '<h4 style="font-family:var(--font-head); font-size:18px; margin-bottom:6px;">' + (saved ? ('Enquiry Received, ' + safeName + '!') : ('Connect on WhatsApp, ' + safeName)) + '</h4>' +
+            '<p style="font-size:13.5px; color:var(--muted); margin-bottom:14px;">' +
+              (saved
+                ? 'Our engineering team will call you within 2 hours. You can also chat directly on WhatsApp right now:'
+                : 'We could not save your enquiry online right now. Please tap WhatsApp below or call +91 81488 56006 directly:') +
+            '</p>' +
+            '<a class="pkg-modal-btn pkg-modal-btn--wa" href="https://wa.me/918148856006?text=' + waMsg + '" target="_blank" rel="noopener">' +
+              '<span>Open Chat in WhatsApp &rarr;</span>' +
+            '</a>' +
+          '</div>';
+      }
+
+      saveLead({
+        name: name,
+        phone: phone,
+        location: loc,
+        sqft: sqft,
+        service: 'Chosen Package: ' + pkgData.name + ' (' + pkgData.rate + ')',
+        source: window.location.pathname.replace(/^\/+|\/+$/g, '') || 'packages'
+      }, 'package_form').then(function () {
+        renderPkgResult(true);
+      }).catch(function (err) {
+        console.warn('Lead capture offline:', err);
+        renderPkgResult(false);
+      });
     });
   }
 
